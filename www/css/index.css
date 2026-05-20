@@ -1,0 +1,239 @@
+:root {
+    --iron: #12100f;
+    --charcoal: #211d1a;
+    --steel: #49443f;
+    --ash: #d8cec0;
+    --gold: #c79a3b;
+    --ember: #b73823;
+    --blood: #741d18;
+}
+
+body,
+.ui-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(135deg, rgba(183, 56, 35, 0.12) 0 18%, transparent 18% 28%, rgba(199, 154, 59, 0.08) 28% 34%, transparent 34%),
+        radial-gradient(circle at 80% 0%, rgba(199, 154, 59, 0.18), transparent 28%),
+        linear-gradient(160deg, #100d0c 0%, #241e1b 46%, #12100f 100%);
+    color: var(--ash);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.ui-header {
+    border: 0;
+    background:
+        linear-gradient(90deg, rgba(116, 29, 24, 0.88), rgba(18, 16, 15, 0.96) 45%, rgba(199, 154, 59, 0.76)),
+        var(--iron);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+}
+
+.ui-header .ui-title {
+    margin: 0 12px;
+    padding: 18px 0 16px;
+    color: #f3dfb7;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-shadow: 0 2px 0 #000, 0 0 18px rgba(199, 154, 59, 0.42);
+    text-transform: uppercase;
+}
+
+.ui-content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 26px 18px 40px;
+}
+
+#todo-form {
+    position: relative;
+    padding: 18px;
+    border: 1px solid rgba(199, 154, 59, 0.46);
+    background: linear-gradient(145deg, rgba(33, 29, 26, 0.94), rgba(18, 16, 15, 0.94));
+    box-shadow: inset 0 0 0 1px rgba(255, 229, 176, 0.08), 0 18px 44px rgba(0, 0, 0, 0.34);
+}
+
+#todo-form::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--ember), var(--gold), transparent);
+}
+
+label {
+    color: #f1d19a;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+#task-input {
+    color: #1d1714;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.actions .ui-btn {
+    margin: 0;
+    border: 1px solid rgba(247, 218, 159, 0.34);
+    background: linear-gradient(180deg, #3a3029, #171412);
+    color: #f3dfb7;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 800;
+    text-shadow: none;
+    text-transform: uppercase;
+}
+
+.actions .ui-btn-b {
+    background: linear-gradient(180deg, #c79a3b, #8b3a24 48%, #2a1713);
+    color: #fff5df;
+}
+
+#tasks-container {
+    position: relative;
+    transition: opacity 220ms ease, transform 220ms ease, filter 220ms ease;
+}
+
+#tasks-container.reset-strike {
+    opacity: 0;
+    transform: scale(0.98) rotate(-1deg);
+    filter: blur(2px) saturate(1.5);
+}
+
+.task-section-title {
+    margin: 30px 0 12px;
+    padding: 0 0 10px 14px;
+    border-bottom: 2px solid rgba(216, 206, 192, 0.18);
+    font-size: 1.14rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    text-shadow: 0 2px 0 #000;
+}
+
+.task-section-title.in-progress {
+    color: #e4c27e;
+    border-bottom-color: var(--gold);
+}
+
+.task-section-title.completed {
+    color: #f0a48e;
+    border-bottom-color: var(--ember);
+}
+
+.task-list.ui-listview {
+    margin: 0;
+}
+
+.task-list .ui-li-static {
+    min-height: 28px;
+    margin: 8px 0;
+    border: 1px solid rgba(216, 206, 192, 0.14);
+    background:
+        linear-gradient(120deg, rgba(199, 154, 59, 0.15), transparent 20%),
+        linear-gradient(180deg, #2b2622, #171412);
+    color: #f0e5d2;
+    font-size: 1rem;
+    font-weight: 700;
+    text-shadow: 0 1px 0 #000;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+    cursor: grab;
+    transform-origin: center;
+    animation: task-forge-in 260ms ease both;
+}
+
+.completed + .task-list .ui-li-static {
+    border-color: rgba(183, 56, 35, 0.36);
+    background:
+        linear-gradient(120deg, rgba(183, 56, 35, 0.2), transparent 22%),
+        linear-gradient(180deg, #28201d, #151211);
+    color: #cfc0b1;
+}
+
+.task-completing {
+    animation: swipe-to-done 280ms ease-in forwards !important;
+}
+
+.task-returning {
+    animation: swipe-to-active 280ms ease-in forwards !important;
+}
+
+.task-removing {
+    animation: swipe-delete 280ms ease-in forwards !important;
+}
+
+.task-arrival {
+    animation: task-land 360ms cubic-bezier(0.19, 1, 0.22, 1) both !important;
+}
+
+@keyframes task-forge-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes task-land {
+    0% {
+        opacity: 0;
+        transform: translateX(38px) scale(0.96);
+        box-shadow: 0 0 0 rgba(199, 154, 59, 0);
+    }
+
+    58% {
+        opacity: 1;
+        transform: translateX(-5px) scale(1.02);
+        box-shadow: 0 0 26px rgba(199, 154, 59, 0.38);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes swipe-to-done {
+    to {
+        opacity: 0;
+        transform: translateX(120%) skewX(-10deg);
+        filter: drop-shadow(-18px 0 12px rgba(183, 56, 35, 0.6));
+    }
+}
+
+@keyframes swipe-to-active {
+    to {
+        opacity: 0;
+        transform: translateX(120%) skewX(-10deg);
+        filter: drop-shadow(-18px 0 12px rgba(199, 154, 59, 0.6));
+    }
+}
+
+@keyframes swipe-delete {
+    to {
+        opacity: 0;
+        transform: translateX(-120%) skewX(10deg) scale(0.9);
+        filter: drop-shadow(18px 0 12px rgba(116, 29, 24, 0.72));
+    }
+}
+
+@media (max-width: 420px) {
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .ui-header .ui-title {
+        font-size: 1.05rem;
+    }
+}

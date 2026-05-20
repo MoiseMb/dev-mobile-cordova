@@ -1,115 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>calcul imc</title>
-    <style>
-        body {
-            font-family: sans-serif;
-            max-width: 360px;
-            margin: 60px auto;
-            padding: 0 20px;
-            color: #333;
-        }
-
-        h1 {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: #555;
-        }
-
-        input[type="number"] {
-            display: block;
-            width: 100%;
-            padding: 8px 10px;
-            margin-top: 4px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 1rem;
-            box-sizing: border-box;
-        }
-
-        input[type="submit"] {
-            margin-top: 18px;
-            width: 100%;
-            padding: 10px;
-            background-color: #3b82f6;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        input[type="submit"]:hover {
-            background-color: #2563eb;
-        }
-
-        #resultat {
-            margin-top: 20px;
-            font-size: 1rem;
-            font-weight: bold;
-            color: #1d4ed8;
-        }
-    </style>
+    <title>Ghotam Doto List</title>
+    <link rel="stylesheet" href="lib/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <script src="lib/jquery.min.js"></script>
+    <script src="lib/jquery.mobile-1.4.5.min.js"></script>
+    <script src="js/index.js"></script>
 </head>
 
 <body>
-    <h1>
-        Calcul IMC
-    </h1>
+    <div data-role="page" id="todo-page">
+        <div data-role="header" data-position="fixed">
+            <h1>Ghotam Doto List</h1>
+        </div>
 
-    <form>
-        <label for="taille">taille</label>
-        <input type="number" id="taille" placeholder="taille (en cm)">
-        <label for="masse">masse</label>
-        <input type="number" id="masse" placeholder="masse (en kg)">
-        <input type="submit" value="Calculer" class="button" onclick="return calculerIMC()">
-    </form>
+        <main role="main" class="ui-content">
+            <form id="todo-form">
+                <label for="task-input">Nouvelle tache</label>
+                <input type="text" id="task-input" placeholder="Saisir une tache a faire">
 
-    <p id="resultat"></p>
-    <p id="categorie"></p>
+                <div class="actions">
+                    <button type="submit" id="add-task" class="ui-btn ui-btn-b ui-corner-all">
+                        Ajouter
+                    </button>
+                    <button type="button" id="reset-tasks" class="ui-btn ui-corner-all">
+                        Reinitialiser
+                    </button>
+                </div>
+            </form>
+
+            <section id="tasks-container"></section>
+        </main>
+    </div>
+
 
 </body>
-<script>
-    function calculerIMC() {
-        var masse = parseFloat(document.getElementById("masse").value);
-        var taille = parseFloat(document.getElementById("taille").value) / 100;
 
-        if (!masse || !taille || taille <= 0) {
-            document.getElementById("resultat").textContent = "Veuillez entrer des valeurs valides.";
-            return false;
-        }
-
-
-        var imc = masse / Math.pow(taille, 2);
-        var categorie;
-
-
-
-        if (imc < 16.5) categorie = "Dénutrition";
-        else if (imc < 18.5) categorie = "Insuffisance pondérale";
-        else if (imc < 25) categorie = "Poids normal";
-        else if (imc < 30) categorie = "Surpoids";
-        else if (imc < 35) categorie = "Obésité modérée (classe 1)";
-        else if (imc < 40) categorie = "Obésité sévère (classe 2)";
-        else categorie = "Obésité morbide (classe 3)";
-
-        document.getElementById("resultat").textContent =
-            "Votre IMC est : " + imc.toFixed(2);
-        document.getElementById("categorie").textContent =
-            "Vous êtes en : " + categorie;
-
-        return false;
-    }
-</script>
 
 </html>
